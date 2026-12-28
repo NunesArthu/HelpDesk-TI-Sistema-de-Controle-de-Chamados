@@ -1,7 +1,5 @@
 # HelpDesk-TI-Sistema-de-Controle-de-Chamados
 
-# Sistema de Controle de Chamados de TI
-
 ## 📌 Sobre o projeto
 
 Este projeto tem como objetivo desenvolver um banco de dados para um sistema de controle de chamados de Tecnologia da Informação (TI).
