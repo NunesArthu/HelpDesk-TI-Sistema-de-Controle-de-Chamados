@@ -1,0 +1,94 @@
+DOCUMENTACAO - BD CONTROLE_CHAMADO
+
+
+CREATE DATABASE controle_chamado;
+
+USE controle_chamado;
+
+CREATE TABLE usuarios (
+id_usuario INT AUTO_INCREMENT NOT NULL,
+nome VARCHAR(100) NOT NULL,
+setor VARCHAR(60) NOT NULL,
+PRIMARY KEY (id_usuario)
+) default charset = utf8;
+
+CREATE TABLE tecnicos (
+id_tecnico INT NOT NULL AUTO_INCREMENT,
+nome VARCHAR(100) NOT NULL,
+especialidade VARCHAR(60) NOT NULL,
+PRIMARY KEY (id_tecnico)
+)default charset = utf8;
+
+CREATE TABLE chamados (
+    id_chamado INT not null AUTO_INCREMENT,
+    descricao VARCHAR(255) NOT NULL,
+    prioridade VARCHAR(10) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'Aberto',
+    data_abertura DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    primary key (id_chamado),
+
+    CONSTRAINT chk_prioridade
+        CHECK (prioridade IN ('Baixa', 'Media', 'Alta')),
+
+    CONSTRAINT chk_status
+        CHECK (status IN ('Aberto', 'Em andamento', 'Concluido'))
+);
+
+
+RELACIONAMENTO:
+
+colocando chave estrangeira e alterando a tabela:
+
+ALTER TABLE chamados
+ADD COLUMN id_usuario INT NOT NULL,
+add foreign key (id_usuario)
+references usuarios(id_usuario);
+
+ALTER TABLE chamados
+ADD COLUMN id_tecnico INT NULL,
+add foreign key (id_tecnico)
+references tecnicos(id_tecnico);
+
+
+Inserir dados fictícios
+Para testar o banco, cadastre alguns usuários e técnicos antes de inserir os chamados.
+
+INSERT INTO usuarios (nome, setor) VALUES
+('Joao Silva', 'Financeiro'),
+('Ana Souza', 'Recursos Humanos'),
+('Carlos Lima', 'Producao'),
+('Maria Oliveira', 'Marketing'),
+('Pedro Santos', 'TI'),
+('Juliana Costa', 'Vendas'),
+('Lucas Pereira', 'Logistica'),
+('Fernanda Almeida', 'Administrativo'),
+('Rafael Rodrigues', 'Contabilidade'),
+('Camila Ferreira', 'Atendimento');
+
+INSERT INTO tecnicos (nome, especialidade) VALUES
+('Roberto Mendes', 'Hardware'),
+('Beatriz Carvalho', 'Redes'),
+('Thiago Ferreira', 'Suporte Tecnico'),
+('Larissa Barros', 'Banco de Dados'),
+('Eduardo Moreira', 'Manutencao de Computadores'),
+('Camila Cardoso', 'Seguranca da Informacao'),
+('Felipe Araujo', 'Infraestrutura de TI'),
+('Mariana Teixeira', 'Sistemas'),
+('Diego Monteiro', 'Desenvolvimento de Software'),
+('Isabela Correia', 'Telefonia');
+
+INSERT INTO chamados
+(id_usuario, id_tecnico, descricao, prioridade, status)
+VALUES
+(4, 3, 'Teclado nao funciona', 'Alta', 'Aberto'),
+(5, 4, 'Falha no sistema operacional', 'Media', 'Em andamento'),
+(6, NULL, 'Monitor com tela piscando', 'Baixa', 'Aberto'),
+(7, 5, 'Computador muito lento', 'Alta', 'Em andamento'),
+(8, 6, 'Suspeita de virus no computador', 'Alta', 'Aberto'),
+(9, 7, 'Falha no servidor de arquivos', 'Alta', 'Em andamento'),
+(10, NULL, 'Mouse parou de funcionar', 'Baixa', 'Aberto'),
+(3, 8, 'Erro ao acessar o sistema', 'Media', 'Concluido'),
+(1, 9, 'Problema na configuracao do email', 'Media', 'Aberto'),
+(2, 10, 'Notebook superaquecendo', 'Alta', 'Em andamento');
+
+
